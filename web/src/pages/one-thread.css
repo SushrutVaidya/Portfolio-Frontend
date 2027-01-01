@@ -33,10 +33,13 @@
 .ot .facts span { flex: 1 1 180px; border-top: 4px solid; padding-top: 8px; }
 .ot .facts b { display: block; font-size: 19px; }
 .ot .term { border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fffaf0; color: #221a4a; }
-.ot .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-bottom: 1.5px solid var(--ink); }
-.ot .tabs button { font: inherit; font-size: 13px; border-radius: 30px; padding: 4px 12px; cursor: pointer; }
-.ot .tabs button[aria-pressed='true'] { background: #221a4a; color: #fffaf0; }
+.ot .tabs { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-bottom: 1.5px solid var(--ink); }
+.ot .tabs button { position: relative; z-index: 1; font: inherit; font-size: 13px; border: 0; border-radius: 30px; padding: 4px 12px; cursor: pointer; background: none; color: rgba(34, 26, 74, 0.72); transition: color 0.28s ease; -webkit-tap-highlight-color: transparent; }
+.ot .tabs button:hover, .ot .tabs button[aria-pressed='true'] { color: #221a4a; }
+.ot .tab-glass { position: absolute; top: 0; left: 0; z-index: 0; box-sizing: border-box; border-radius: 30px; pointer-events: none; border: 1px solid rgba(255, 255, 255, 0.9); background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.42) 46%, rgba(255, 255, 255, 0.62)); box-shadow: 0 6px 16px rgba(34, 26, 74, 0.15), 0 1px 2px rgba(34, 26, 74, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1px rgba(34, 26, 74, 0.08); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); overflow: hidden; }
+.ot .tab-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.3)); pointer-events: none; }
 .ot pre { font: 11.5px/1.65 'JetBrains Mono Variable', ui-monospace, monospace; white-space: pre-wrap; padding: 14px 16px; min-height: 21em; max-height: 44vh; overflow: auto; }
+.ot .term-run { display: block; white-space: pre-wrap; }
 .ot dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; border-top: 1px solid; padding: 6px 0; font-size: 14.5px; }
 .ot dt { font-weight: 800; }
 .ot [data-side='center'] .pin { align-items: flex-end; justify-content: center; text-align: center; padding-bottom: 6vh; }

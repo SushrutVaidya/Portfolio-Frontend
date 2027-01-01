@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'motion/react'
 import '@fontsource/instrument-serif/400-italic.css'
 import './one-thread.css'
 import { startThread } from '@/thread/engine'
@@ -37,19 +38,96 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
 
 function Terminal() {
   const [run, setRun] = useState<(typeof terminalRuns)[number]>(terminalRuns[0])
+  const reduceMotion = useReducedMotion()
+  const tabsRef = useRef<HTMLDivElement>(null)
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const activeIndex = terminalRuns.findIndex((r) => r.id === run.id)
+  const [glass, setGlass] = useState({ x: 0, y: 0, width: 0, height: 0, ready: false })
+
+  // Measure the active button rather than hard-coding positions, so the glass
+  // capsule stays aligned across font loads, wraps and viewport resizes.
+  useLayoutEffect(() => {
+    const wrap = tabsRef.current
+    const active = tabRefs.current[activeIndex]
+    if (!wrap || !active) return
+
+    const measure = () => {
+      const wrapRect = wrap.getBoundingClientRect()
+      const activeRect = active.getBoundingClientRect()
+      setGlass({
+        x: activeRect.left - wrapRect.left,
+        y: activeRect.top - wrapRect.top,
+        width: activeRect.width,
+        height: activeRect.height,
+        ready: true,
+      })
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(wrap)
+    window.addEventListener('resize', measure)
+    let cancelled = false
+    void document.fonts?.ready.then(() => {
+      if (!cancelled) measure()
+    })
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [activeIndex])
+
   return (
     <div className="term">
-      <div className="tabs" role="group" aria-label="Choose a LogLens command">
-        {terminalRuns.map((r) => (
-          <button key={r.id} type="button" aria-pressed={r.id === run.id} onClick={() => setRun(r)}>
+      <div className="tabs" role="group" aria-label="Choose a LogLens command" ref={tabsRef}>
+        {glass.ready && (
+          <motion.span
+            className="tab-glass"
+            aria-hidden="true"
+            initial={false}
+            animate={{ x: glass.x, y: glass.y, width: glass.width, height: glass.height }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : {
+                    x: { type: 'spring', stiffness: 260, damping: 24, mass: 0.9 },
+                    y: { type: 'spring', stiffness: 260, damping: 24, mass: 0.9 },
+                    // Slightly softer width/height springs let the capsule
+                    // stretch while travelling and settle like a liquid drop.
+                    width: { type: 'spring', stiffness: 170, damping: 18, mass: 0.9 },
+                    height: { type: 'spring', stiffness: 170, damping: 18, mass: 0.9 },
+                  }
+            }
+          />
+        )}
+        {terminalRuns.map((r, i) => (
+          <button
+            key={r.id}
+            ref={(el) => {
+              tabRefs.current[i] = el
+            }}
+            type="button"
+            aria-pressed={r.id === run.id}
+            onClick={() => setRun(r)}
+          >
             {r.label}
           </button>
         ))}
       </div>
       <pre tabIndex={0} aria-live="polite">
-        <b>$ {run.command}</b>
-        {'\n'}
-        {run.output}
+        <motion.span
+          key={run.id}
+          className="term-run"
+          initial={reduceMotion ? false : { opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <b>$ {run.command}</b>
+          {'\n'}
+          {run.output}
+        </motion.span>
       </pre>
     </div>
   )

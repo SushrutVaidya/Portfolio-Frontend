@@ -1,0 +1,66 @@
+/* Everything is scoped to .ot so the other routes keep their own styles. */
+.ot { --bg: #fbe9e4; --ink: #221a4a; position: relative; overflow: clip; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 'Bricolage Grotesque Variable', system-ui, sans-serif; }
+.ot canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+.ot :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.ot header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 20px 5vw; font-weight: 800; }
+.ot nav { display: flex; gap: 26px; }
+.ot .skip { position: absolute; left: -999px; z-index: 9; }
+.ot .skip:focus { left: 16px; top: 56px; background: var(--bg); padding: 8px 14px; }
+.ot section { position: relative; z-index: 1; height: 165vh; }
+.ot section:last-of-type { height: 100vh; height: 100svh; }
+.ot .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding: 70px 5vw 28px; }
+.ot .copy { width: min(46%, 600px); will-change: transform, opacity; }
+.ot [data-side='right'] .copy { margin-left: auto; }
+.ot [data-side='wide'] .copy { width: min(56%, 720px); }
+.ot h1, .ot h2 { font-family: inherit; font-weight: 800; letter-spacing: -0.045em; line-height: 0.94; }
+.ot h1 { font-size: clamp(56px, min(11vw, 19vh), 168px); }
+.ot h2 { font-size: clamp(40px, min(5.8vw, 10vh), 92px); margin: 8px 0 18px; }
+.ot h2.small { font-size: clamp(34px, min(4.2vw, 7.5vh), 66px); }
+.ot em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+.ot code { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 0.86em; }
+.ot .lede { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; max-width: 34ch; }
+.ot .lede.big { font-size: clamp(22px, 2.4vw, 36px); margin-top: 22px; max-width: 24ch; }
+.ot .sub { font-size: 15px; max-width: 54ch; margin-top: 12px; }
+.ot .kind { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; }
+.ot ul { list-style: none; margin-top: 16px; }
+.ot li { border-top: 1px solid; padding: 7px 0; font-size: 14.5px; }
+.ot .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.ot .pill { display: inline-block; border: 1.5px solid var(--ink); border-radius: 40px; padding: 8px 18px; background: none; cursor: pointer; font: inherit; transition: background 0.25s, color 0.25s; }
+.ot .copy > .pill { margin-top: 26px; }
+.ot .pill:hover, .ot .pill.solid { background: var(--ink); color: var(--bg); }
+.ot .facts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 13.5px; }
+.ot .facts span { flex: 1 1 180px; border-top: 4px solid; padding-top: 8px; }
+.ot .facts b { display: block; font-size: 19px; }
+.ot .term { border: 1.5px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fffaf0; color: #221a4a; }
+.ot .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-bottom: 1.5px solid var(--ink); }
+.ot .tabs button { font: inherit; font-size: 13px; border-radius: 30px; padding: 4px 12px; cursor: pointer; }
+.ot .tabs button[aria-pressed='true'] { background: #221a4a; color: #fffaf0; }
+.ot pre { font: 11.5px/1.65 'JetBrains Mono Variable', ui-monospace, monospace; white-space: pre-wrap; padding: 14px 16px; min-height: 21em; max-height: 44vh; overflow: auto; }
+.ot dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; border-top: 1px solid; padding: 6px 0; font-size: 14.5px; }
+.ot dt { font-weight: 800; }
+.ot [data-side='center'] .pin { align-items: flex-end; justify-content: center; text-align: center; padding-bottom: 6vh; }
+.ot [data-side='center'] .copy { width: auto; margin: 0; }
+.ot [data-side='center'] .lede { margin: auto; }
+.ot [data-side='center'] .links { justify-content: center; }
+.ot .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 26px; font-size: 14px; text-decoration: underline; }
+.ot .dots { position: fixed; z-index: 5; right: 16px; top: 50%; translate: 0 -50%; display: grid; gap: 9px; }
+.ot .dots a { width: 8px; height: 8px; border-radius: 9px; background: currentColor; opacity: 0.25; transition: 0.3s; }
+.ot .dots a.on { opacity: 1; height: 24px; }
+
+/* Same query as FLOW_QUERY in thread/engine.ts */
+@media (max-width: 900px), (max-height: 639px) {
+  .ot header { padding: 14px 20px; background: linear-gradient(var(--bg) 60%, transparent); }
+  .ot nav { gap: 16px; }
+  .ot section, .ot section:last-of-type { height: auto; min-height: 100svh; }
+  .ot .pin { position: static; height: auto; min-height: 100svh; align-items: flex-start; padding: 50svh 30px 40px 20px; }
+  .ot .copy, .ot [data-side='right'] .copy, .ot [data-side='wide'] .copy { width: 100%; max-width: 640px; margin: 0; }
+  .ot [data-side='center'] .pin { align-items: flex-start; padding-bottom: 40px; }
+  .ot [data-side='center'] .copy { margin: auto; }
+  .ot h1 { font-size: clamp(52px, 17vw, 96px); }
+  .ot h2 { font-size: clamp(38px, 11vw, 72px); }
+  .ot h2.small { font-size: clamp(32px, 9vw, 56px); }
+  .ot pre { font-size: 11px; min-height: 0; max-height: none; }
+  .ot .dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ot * { transition: none !important; } }

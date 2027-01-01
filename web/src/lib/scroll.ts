@@ -43,6 +43,12 @@ export function unlockScroll(): void {
 export function scrollToId(id: string): void {
   const target = document.getElementById(id)
   if (!target) return
-  if (lenis) lenis.scrollTo(target, { offset: 0 })
-  else target.scrollIntoView({ behavior: 'auto', block: 'start' })
+  if (lenis) {
+    // Lenis caches the document height. After a route change from a shorter
+    // page, its limit is stale until the next ResizeObserver tick, so
+    // scrollTo would clamp deep targets to the old page's bottom. Refresh the
+    // dimensions before asking it to scroll.
+    lenis.resize()
+    lenis.scrollTo(target, { offset: 0 })
+  } else target.scrollIntoView({ behavior: 'auto', block: 'start' })
 }

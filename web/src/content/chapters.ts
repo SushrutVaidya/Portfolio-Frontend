@@ -23,13 +23,14 @@ export interface Chapter {
 }
 
 export const chapters: readonly Chapter[] = [
-  { id: 'now', index: '01', title: 'Now', note: 'live state, read from the API' },
-  { id: 'work', index: '02', title: 'Work', note: 'tools, systems, a patent' },
-  { id: 'playground', index: '03', title: 'Playground', note: 'run loglens, see Forge' },
-  { id: 'practice', index: '04', title: 'Practice', note: 'the role, and what came of it' },
-  { id: 'stack', index: '05', title: 'Stack', note: 'grouped by what it buys' },
-  { id: 'patent', index: '06', title: 'Patent', note: 'granted, Government of India' },
-  { id: 'contact', index: '07', title: 'Contact', note: 'one address' },
+  { id: 'work', index: '01', title: 'LogLens', note: 'structured logs, read from the terminal' },
+  { id: 'platform', index: '02', title: 'Platform Engineering', note: 'orchestration, reliability, tooling' },
+  { id: 'omnissiah', index: '03', title: 'Omnissiah', note: 'self-hosting on one small computer' },
+  { id: 'portfolio-platform', index: '04', title: 'Portfolio Platform', note: 'this site, followed as a request' },
+  { id: 'patent', index: '05', title: 'Patent', note: 'solar panels that follow the sun' },
+  { id: 'forge', index: '06', title: 'Forge', note: 'experimental Java AI framework' },
+  { id: 'stack', index: '07', title: 'Toolkit', note: 'all on one spool' },
+  { id: 'contact', index: '08', title: 'Contact', note: 'one address' },
 ] as const
 
 /** Folio lookup, so a section can't disagree with the nav about its number. */

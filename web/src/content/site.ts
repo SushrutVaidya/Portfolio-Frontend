@@ -13,9 +13,8 @@ export const profile = {
   location: 'Hyderabad, IN',
   // Verbatim from the previous site's meta description.
   tagline:
-    'Platform Engineer at Apple AdPlatforms. Java, Spring Boot, Docker, Kubernetes, AWS.',
+    'Platform Engineer. Java, Spring Boot, Docker, Kubernetes, AWS.',
   email: 'sushrutsv@outlook.com',
-  resume: '/assets/resume.pdf',
 } as const
 
 export const links = {
@@ -79,13 +78,6 @@ export const elsewhere: readonly Destination[] = [
     external: false,
   },
   {
-    label: 'Résumé',
-    href: profile.resume,
-    note: 'PDF',
-    external: false,
-    download: true,
-  },
-  {
     label: 'Do not click',
     href: links.youtube,
     note: 'the counter behind this one is real',
@@ -121,8 +113,8 @@ export const metrics = [
 
 export const experience = [
   {
-    company: 'Apple AdPlatforms',
-    via: 'Quest Global',
+    company: 'Platform Engineering',
+    via: '',
     role: 'Platform Engineer',
     // TODO: add start date — not recorded anywhere in the repos.
     period: 'Current',

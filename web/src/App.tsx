@@ -6,7 +6,7 @@ import { SmoothScroll } from '@/components/SmoothScroll'
 import { Preloader } from '@/components/Preloader'
 import { RouteCurtain } from '@/components/RouteCurtain'
 import { Nav } from '@/components/Nav'
-import { Home } from '@/pages/Home'
+import { OneThread } from '@/pages/OneThread'
 import { CaseStudy, NotFound } from '@/pages/CaseStudy'
 import { Loglens } from '@/pages/Loglens'
 import { AboutMe } from '@/pages/AboutMe'
@@ -30,8 +30,10 @@ import { DUR, EASE } from '@/lib/motion'
  * purpose.
  */
 export default function App() {
-  const [ready, setReady] = useState(false)
   const location = useLocation()
+  // The thread page draws its own entrance and header.
+  const isThread = !isLoglensHost && location.pathname === '/'
+  const [ready, setReady] = useState(isThread)
   const reduceMotion = useReducedMotion()
   const onDone = useCallback(() => setReady(true), [])
 
@@ -42,18 +44,18 @@ export default function App() {
 
   return (
     <SmoothScroll>
-      <Preloader onDone={onDone} />
+      {!isThread && !ready && <Preloader onDone={onDone} />}
       <RouteCurtain />
       {/* On the loglens.* subdomain the product page stands alone: the home-page
           nav (with its section anchors that don't exist there) is suppressed. */}
-      {!isLoglensHost && <Nav />}
+      {!isLoglensHost && !isThread && <Nav />}
 
-      <a
+      {!isThread && <a
         href="#work"
         className="t-label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:border focus:border-line-strong focus:bg-paper-raised focus:px-4 focus:py-2 focus:text-ink"
       >
         Skip to work
-      </a>
+      </a>}
 
       <HoverMediaProvider>
         {/* mode="wait" so the outgoing page finishes before the incoming one
@@ -77,7 +79,7 @@ export default function App() {
                   the apex serves the full home page there. */}
               <Route
                 path="/"
-                element={isLoglensHost ? <Loglens /> : <Home ready={ready} />}
+                element={isLoglensHost ? <Loglens /> : <OneThread />}
               />
               <Route path="/about" element={<AboutMe />} />
               <Route path="/loglens" element={<Loglens />} />
